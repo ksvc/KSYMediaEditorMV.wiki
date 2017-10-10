@@ -1,6 +1,6 @@
 # [[Home|Home]]
 
-## 1. 基本功能说明
+## 1. 短视频SDK
 * [快速集成](https://github.com/ksvc/KSYMediaEditorKit_iOS/wiki/快速集成)
 * [错误码说明](https://ksvc.github.io/KSYMediaEditorKit_iOS/doc/html/Constants/KSYStatusCode.html)
 * [[包容量|SDKSize]]
