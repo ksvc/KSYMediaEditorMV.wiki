@@ -15,11 +15,11 @@
 
 ``` json
 {
-    "ver": "1.0", 
+    "ver": "1.5", 
     "loop": true,
     "music": "music.mp3",
     "movie": "movie.mp4",
-    "plat": "iOS",
+    "plat": "iOS",  //Android平台需要修改为Android
     "animations": {
         "frames": [
             {
