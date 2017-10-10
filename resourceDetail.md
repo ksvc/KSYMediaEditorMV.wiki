@@ -68,3 +68,6 @@
     ]
 }
 ```
+
+
+更多 [字段相关介绍请参考](https://github.com/ksvc/KSYMediaEditorMV/wiki/keyDetail)
