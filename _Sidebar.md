@@ -11,6 +11,8 @@
 
 ## 3. MV资源下载
 
+* [资源下载](https://github.com/ksvc/KSYMediaEditorMV/wiki/resDownload)
+
 ## 4. 反馈与建议
 
 
