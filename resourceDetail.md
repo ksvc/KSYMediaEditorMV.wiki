@@ -9,3 +9,62 @@
 
 > 注意:**Demo中 文件夹打包的名称必须和zip 包名称一致,否则解压不出来**    
 > 注意:可以不把icon.png打包到zip中，直接在demo里面使用
+
+### 2.1 配置config.json文件
+每个zip中必须包含一个config.json 文件，该文件负责配置所有资源的使用
+
+``` json
+{
+    "ver": "1.0", 
+    "loop": true,
+    "music": "music.mp3",
+    "movie": "movie.mp4",
+    "plat": "iOS",
+    "animations": {
+        "frames": [
+            {
+                "eid": 1,
+                "t": 5000,
+                "vtrack": "a",
+                "fid": 1,
+                "fs": true
+            },
+            {
+                "eid": 1,
+                "t": 6000,
+                "vtrack": "a",
+                "fid": 1,
+                "fs": false
+            },
+            {
+                "eid": 2,
+                "t": 8000,
+                "vtrack": "a",
+                "fid": 2,
+                "fs": true
+            },
+            {
+                "eid": 2,
+                "t": 9000,
+                "vtrack": "a",
+                "fid": 2,
+                "fs": false
+            }
+        ]
+    },
+    "filters": [
+        {
+            "vertex": "",
+            "fragment": "\nprecision highp float;\nuniform sampler2D inputImageTexture;\nvarying vec2 textureCoordinate;\nuniform float timeInfo;\nvoid main()\n{\nvec2 newcoor = textureCoordinate;\nfloat timediff = 1.0 - timeInfo;\nif (textureCoordinate.y > timediff){\nnewcoor.y = textureCoordinate.y - timediff;\n}else{\nnewcoor.y = 1.0 - (timediff - textureCoordinate.y);\n}\nvec4 video = texture2D(inputImageTexture, newcoor);\ngl_FragColor = video;\n} ",
+            "name": "Up",
+            "fid": 1
+        },
+        {
+            "vertex": "",
+            "fragment": "\nprecision highp float;\nuniform sampler2D inputImageTexture;\nvarying vec2 textureCoordinate;\nuniform float timeInfo;\nvoid main()\n{\nvec2 newcoor = textureCoordinate;\nif (textureCoordinate.y > timeInfo){\nnewcoor.y = textureCoordinate.y - timeInfo;\n}\nif (textureCoordinate.y > 0.5){\nnewcoor.y = textureCoordinate.y - 0.5;\n}\nvec4 video = texture2D(inputImageTexture, newcoor);\ngl_FragColor = video;\n} ",
+            "name": "HalfDown",
+            "fid": 2
+        }
+    ]
+}
+```
