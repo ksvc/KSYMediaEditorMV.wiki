@@ -1,8 +1,8 @@
 # [[Home|Home]]
 
 ## 1. 短视频SDK
-* Android短视频home page：[KSYMediaEditorKit Android][android]
-* iOS短视频 home page：[KSYMediaEditorKit iOS][iOS]
+* [Android短视频](https://github.com/ksvc/KSYMediaEditorKit_Android)  
+* [iOS短视频](https://github.com/ksvc/KSYMediaEditorKit_iOS)
 
 ## 2. MV制作教程
 
