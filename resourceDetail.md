@@ -1,4 +1,4 @@
-
+### 文件内容
 1.0版本中，每个MV资源文件包含以下内容：
 * MV配置文件 config.json
 * MV需要的 *.mp3资源
@@ -10,7 +10,7 @@
 > 注意:**Demo中 文件夹打包的名称必须和zip 包名称一致,否则解压不出来**    
 > 注意:可以不把icon.png打包到zip中，直接在demo里面使用
 
-### 2.1 配置config.json文件
+###  配置config.json文件
 每个zip中必须包含一个config.json 文件，该文件负责配置所有资源的使用
 
 ``` json
