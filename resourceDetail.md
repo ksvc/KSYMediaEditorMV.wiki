@@ -70,4 +70,4 @@
 ```
 
 
-更多 [字段相关介绍请参考](https://github.com/ksvc/KSYMediaEditorMV/wiki/keyDetail)
+更多字段相关介绍请参考[MV字段介绍](https://github.com/ksvc/KSYMediaEditorMV/wiki/keyDetail)
