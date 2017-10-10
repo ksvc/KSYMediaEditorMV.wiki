@@ -6,7 +6,7 @@
 
 ## 2. MV制作教程
 
-* [资源内容包括](https://github.com/ksvc/KSYMediaEditorMV/wiki/resourceDetail)
+* [MV资源组成](https://github.com/ksvc/KSYMediaEditorMV/wiki/resourceDetail)
 
 ## 3. MV资源下载
 
