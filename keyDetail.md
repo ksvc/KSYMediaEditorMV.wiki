@@ -13,22 +13,25 @@
 
 * animations中frames结构如下：
 
-|key|类型|含义|用途|
-|:----:|:------:|:------:|:------:|
-|eid|int|事件的id| 标识某个事件 (滤镜配对出现, 可不唯一)|
-|fid|int|滤镜id|当前frame作用的滤镜的id,和 filters 中的 fid 一一对应(相当于数据库里面的外键)|
-|vtrack|String|滤镜作用源|a：作用于原始视频  b：作用于素材主视频|
-|t |long|事件的时间点|frame作用的时间点，以mv主视频文件的时间为基准时间，单位ms|  
-|fs |bool|标识滤镜开关状态|如果无滤镜 该字段无效(filter switch/filter status/filter show)|  
+|key|类型|含义|用途|最低版本|
+|:----:|:------:|:------:|:------:|:------:|
+|eid|int|事件的id| 标识某个事件 (滤镜配对出现, 可不唯一)|1.5|
+|fid|int|滤镜id|当前frame作用的滤镜的id,和 filters 中的 fid 一一对应(相当于数据库里面的外键)|1.5|
+|vtrack|String|滤镜作用源|a：作用于原始视频  b：作用于素材主视频|1.5|
+|t |long|事件的时间点|frame作用的时间点，以mv主视频文件的时间为基准时间，单位ms|1.5|
+|fs |bool|标识滤镜开关状态|如果无滤镜 该字段无效(filter switch/filter status/filter show)|1.5|  
+|fdur|long|滤镜渐变效果的持续时间|单位：ms，例如下面json文件中Up 滤镜的timeinfo的持续时间|1.6|
 
 * filters结构如下：
 
-|key|类型|含义|用途|
-|:----:|:------:|:------:|:------:|
-|vertex|String|顶点着色器|滤镜的顶点着色器|
-|fragment|String|片源着色器|滤镜的片源着色器|
-|name|String|滤镜名称| 滤镜名称，若使用SDK内部滤镜，需要为滤镜的类名(iOS)或者包名(Android)|  
-|fid|int|滤镜id|用于唯一标识一个滤镜(filter index)|  
+|key|类型|含义|用途|最低版本|
+|:----:|:------:|:------:|:------:|:------:|
+|vertex|String|顶点着色器|滤镜的顶点着色器|1.5|
+|fragment|String|片源着色器|滤镜的片源着色器|1.5|
+|name|String|滤镜名称| 滤镜名称|1.5|
+|fid|int|滤镜id|用于唯一标识一个滤镜(filter index)，若使用SDK内部滤镜，内部美颜id从100开始，内部滤镜id从200开始，对照关系参考内部滤镜参照表|1.5|  
+|params|map|滤镜参数| 作用于滤镜fragment 中的某个变量值，其中内部滤镜的参数也在该字段中|1.6|
+
 
 如果想自己定制 可以参考这些字段DIY 自己的 MV 资源包 压缩成 zip
 
