@@ -32,6 +32,22 @@
 |fid|int|滤镜id|用于唯一标识一个滤镜(filter index)，若使用SDK内部滤镜，内部美颜id从100开始，内部滤镜id从200开始，对照关系参考内部滤镜参照表|1.5|  
 |params|map|滤镜参数| 作用于滤镜fragment 中的某个变量值，其中内部滤镜的参数也在该字段中|1.6|
 
+* 内部美颜：
+
+|fid|name|params|说明|
+|:----:|:------:|:------:|:------:|
+|100|nature|level: 3(IOS),grind:0.5(Android)|自然|
+|101|aesthetic|grind:0.5;  whiten:0.5; ruddy: -1(IOS),ruddy: 0(Android);idx:1|唯美|
+|101|flower|grind:0.5;  whiten:0.5; ruddy: -0.7(IOS),ruddy: 0.15(Android);idx:3|花颜|
+|101|delicate|grind:0.5;  whiten:0.5; ruddy: -0.4(IOS,ruddy: -3(Android));idx:3|粉嫩|
+
+* 内部滤镜：
+
+|fid|name|params|说明|
+|:----:|:------:|:------:|:------:|
+|200|effect|idx:1~15|特效滤镜|
+|201|style| idx:0~16|风格滤镜|
+
 
 如果想自己定制 可以参考这些字段DIY 自己的 MV 资源包 压缩成 zip
 
