@@ -108,5 +108,11 @@
 }
 ```
 
+### filters
+
+上面的`filters`字段就是 配置金山云的美颜滤镜相关参数
+
+注意:*`params`这个`key`解析的json 数据结构是动态的,建议解析这个字段的时候做一次检查,eg:字典的某些 key是否存在*
+
 
 更多字段相关介绍请参考[MV字段介绍](https://github.com/ksvc/KSYMediaEditorMV/wiki/keyDetail)
