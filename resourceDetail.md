@@ -13,38 +13,57 @@
 ###  配置config.json文件
 每个zip中必须包含一个config.json 文件，该文件负责配置所有资源的使用
 
+
 ``` json
 {
-    "ver": "1.5", 
+    "ver": "1.6",
     "loop": true,
     "music": "music.mp3",
     "movie": "movie.mp4",
-    "plat": "iOS",  //Android平台需要修改为Android
+    "duration": 15000,
+    "plat": "Android",
     "animations": {
         "frames": [
             {
                 "eid": 1,
-                "t": 5000,
+                "t": 2000,
                 "vtrack": "a",
                 "fid": 1,
+                "fdur": 800,
                 "fs": true
             },
             {
                 "eid": 1,
-                "t": 6000,
+                "t": 4000,
                 "vtrack": "a",
                 "fid": 1,
                 "fs": false
             },
             {
                 "eid": 2,
-                "t": 8000,
+                "t": 5000,
                 "vtrack": "a",
-                "fid": 2,
+                "fid": 1,
+                "fdur": 800,
                 "fs": true
             },
             {
                 "eid": 2,
+                "t": 6000,
+                "vtrack": "a",
+                "fid": 1,
+                "fs": false
+            },
+            {
+                "eid": 3,
+                "t": 8000,
+                "vtrack": "a",
+                "fid": 2,
+                "fdur": 600,
+                "fs": true
+            },
+            {
+                "eid": 3,
                 "t": 9000,
                 "vtrack": "a",
                 "fid": 2,
@@ -53,7 +72,7 @@
         ]
     },
     "filters": [
-        {
+       {
             "vertex": "",
             "fragment": "\nprecision highp float;\nuniform sampler2D inputImageTexture;\nvarying vec2 textureCoordinate;\nuniform float timeInfo;\nvoid main()\n{\nvec2 newcoor = textureCoordinate;\nfloat timediff = 1.0 - timeInfo;\nif (textureCoordinate.y > timediff){\nnewcoor.y = textureCoordinate.y - timediff;\n}else{\nnewcoor.y = 1.0 - (timediff - textureCoordinate.y);\n}\nvec4 video = texture2D(inputImageTexture, newcoor);\ngl_FragColor = video;\n} ",
             "name": "Up",
@@ -64,6 +83,26 @@
             "fragment": "\nprecision highp float;\nuniform sampler2D inputImageTexture;\nvarying vec2 textureCoordinate;\nuniform float timeInfo;\nvoid main()\n{\nvec2 newcoor = textureCoordinate;\nif (textureCoordinate.y > timeInfo){\nnewcoor.y = textureCoordinate.y - timeInfo;\n}\nif (textureCoordinate.y > 0.5){\nnewcoor.y = textureCoordinate.y - 0.5;\n}\nvec4 video = texture2D(inputImageTexture, newcoor);\ngl_FragColor = video;\n} ",
             "name": "HalfDown",
             "fid": 2
+        },
+        {
+            "vertex": "",
+            "fragment": "",
+            "name": "nature",
+            "params": {
+                "grind":0.5
+            },
+            "fid": 100
+        },
+        {
+            "vertex": "",
+            "fragment": "",
+            "name": "pro",
+            "params": {
+                "grind":0.5,
+                "white":0.5,
+                "ruddy":0
+            },
+            "fid": 101
         }
     ]
 }
